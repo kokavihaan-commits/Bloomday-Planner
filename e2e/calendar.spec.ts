@@ -108,7 +108,7 @@ test('plan mode places things in free gaps and counts the hours', async ({ page 
   await page.mouse.down()
   await page.mouse.move(target.x + 40, target.y + 52 * 12, { steps: 8 })
   await page.mouse.up()
-  await expect(column(page, '2026-12-24').getByRole('button', { name: 'Guitar, 2:30pm – 3pm' })).toBeVisible()
+  await expect(column(page, '2026-12-24').getByRole('button', { name: /^Guitar.*2:30pm – 3pm/ })).toBeVisible()
   await expect(tray).toContainText('1h 15m')
 })
 

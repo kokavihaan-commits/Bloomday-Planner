@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseSchedule, serialiseDay, type ParsedBlock } from '../../src/lib/parseSchedule'
+import { parseSchedule, serialiseDay, serialiseWeek, type ParsedBlock } from '../../src/lib/parseSchedule'
 import type { Weekday } from '../../src/data/types'
 
 const day = (text: string, d: Weekday = 1): ParsedBlock[] => parseSchedule(text).blocks.filter(b => b.weekday === d)
@@ -166,4 +166,12 @@ it('serialised days parse back to the same blocks', () => {
   const again = parseSchedule(serialiseDay(blocks), { days: [1], single: true }).blocks
   expect(again.map(b => [b.start, b.end, b.title])).toEqual(blocks.map(b => [b.start, b.end, b.title]))
   expect(again.some(b => b.guessed)).toBe(false)
+})
+
+it('a whole week survives the trip to text and back, grouped where days match', () => {
+  const blocks = parseSchedule(SAMPLE).blocks
+  const text = serialiseWeek(blocks)
+  expect(text.startsWith('Monday-Friday\n6:30am-7:30am Wake up')).toBe(true)
+  const key = (l: ParsedBlock[]) => l.map(b => [b.weekday, b.start, b.end, b.title].join()).sort()
+  expect(key(parseSchedule(text).blocks)).toEqual(key(blocks))
 })

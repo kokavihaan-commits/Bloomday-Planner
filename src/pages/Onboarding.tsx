@@ -18,7 +18,7 @@ import { useHabits, useProfile, useSettings, useTable } from '../data/hooks'
 import { addGoal, addHabit, deleteGoal, deleteHabit, saveProfile, saveSettings, saveTemplate } from '../data/repo'
 import { prettyMonth } from '../lib/dates'
 import { useClock } from '../state/clock'
-import { go } from '../state/ui'
+import { go, toast } from '../state/ui'
 
 type Before = () => Promise<string | null> // an error message stops the step
 interface StepProps { before: { current: Before } }
@@ -46,7 +46,7 @@ export const AboutFields = ({ before }: Partial<StepProps>) => {
     return null
   }
   if (before) before.current = save
-  const blur = before ? undefined : () => void save()
+  const blur = before ? undefined : () => void save().then(problem => problem && toast(problem))
   return (
     <div className="grid max-w-md gap-4">
       <TextField label="Your name" value={name} autoFocus={Boolean(before)} maxLength={40} onChange={e => setName(e.target.value)} onBlur={blur} />

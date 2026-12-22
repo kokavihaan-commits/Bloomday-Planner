@@ -296,9 +296,16 @@ export const serialiseDay = (blocks: Pick<ParsedBlock, 'start' | 'end' | 'title'
   blocks.map(b => (b.start ? `${label(b.start)}${b.end ? `-${label(b.end)}` : ''} ${b.title}` : b.title)).join('\n')
 
 const NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-export const serialiseWeek = (blocks: ParsedBlock[]): string =>
-  ([1, 2, 3, 4, 5, 6, 0] as Weekday[])
-    .map(d => ({ d, list: blocks.filter(b => b.weekday === d) }))
-    .filter(x => x.list.length)
-    .map(x => `${NAMES[x.d]}\n${serialiseDay(x.list)}`)
-    .join('\n\n')
+/** Neighbouring days with the same plan share one heading, such as Monday-Friday. */
+export const serialiseWeek = (blocks: ParsedBlock[]): string => {
+  const groups: { from: Weekday; to: Weekday; text: string }[] = []
+  let last: Weekday | null = null
+  for (const d of [1, 2, 3, 4, 5, 6, 0] as Weekday[]) {
+    const text = serialiseDay(blocks.filter(b => b.weekday === d))
+    const g = groups.at(-1)
+    if (text && g && g.text === text && g.to === last) g.to = d
+    else if (text) groups.push({ from: d, to: d, text })
+    last = d
+  }
+  return groups.map(g => `${NAMES[g.from]}${g.to === g.from ? '' : `-${NAMES[g.to]}`}\n${g.text}`).join('\n\n')
+}

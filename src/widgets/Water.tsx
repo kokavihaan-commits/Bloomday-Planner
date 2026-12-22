@@ -43,7 +43,7 @@ export const Water = () => {
   const wave = 'M0 8Q15 0 30 8T60 8T90 8T120 8T150 8T180 8T210 8T240 8T270 8T300 8T330 8T360 8T390 8T420 8T450 8T480 8V220H0z'
   return (
     <Card title="Drink water" action={<span className="text-muted">{value} of {target}</span>}>
-      <svg ref={svg} viewBox="0 0 240 212" className="mx-auto block w-full max-w-[290px]" role="img" aria-label={`A glass, ${value} of ${target} full`}>
+      <svg ref={svg} viewBox="0 0 240 212" className="mx-auto block w-full max-w-[290px]">
         <defs><clipPath id="glass"><path d="M53 14h114l-12 176q-1 8-9 8H74q-8 0-9-8z" /></clipPath></defs>
         <g clipPath="url(#glass)">
           <rect x="50" y="10" width="120" height="192" fill="var(--inset)" />

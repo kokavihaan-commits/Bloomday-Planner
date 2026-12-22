@@ -17,18 +17,21 @@ import { LibraryPage } from './pages/Library'
 import { MoneyPage } from './pages/Money'
 import { NotesPage } from './pages/Notes'
 import { ResetPage } from './pages/Reset'
+import { SettingsPage } from './pages/Settings'
 import { VisionPage } from './pages/Vision'
 import { useUI, type Page } from './state/ui'
 
 const PAGES: Record<Exclude<Page, 'home'>, ReactNode> = {
   calendar: <CalendarPage />, goals: <GoalsPage />, journal: <JournalPage />, library: <LibraryPage />, money: <MoneyPage />,
-  vision: <VisionPage />, notes: <NotesPage />, reset: <ResetPage />, trophies: <TrophiesPage />, settings: null,
+  vision: <VisionPage />, notes: <NotesPage />, reset: <ResetPage />, trophies: <TrophiesPage />, settings: <SettingsPage />,
 }
 
 export const App = () => {
   const { page, wide, item, event, capture } = useUI()
   const { onboarded } = useProfile()
   const [arriving, setArriving] = useState(false)
+  // Asks the browser not to clear the planner when the disk runs low.
+  useEffect(() => { if (onboarded) void navigator.storage?.persist?.() }, [onboarded])
   useEffect(() => {
     const key = (e: KeyboardEvent): void => {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k' && onboarded) {

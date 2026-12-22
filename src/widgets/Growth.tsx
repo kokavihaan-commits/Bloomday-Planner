@@ -47,7 +47,7 @@ export const Balance = () => {
         <svg viewBox="0 0 120 120" className="w-32 shrink-0 -rotate-90" aria-hidden>
           {AREAS.map((a, i) => { const r = 52 - i * 15; const c = 2 * Math.PI * r; const v = b[a.id] ?? 0; return <g key={a.id} fill="none" strokeWidth="11" strokeLinecap="round"><circle cx="60" cy="60" r={r} stroke="var(--inset)" /><motion.circle cx="60" cy="60" r={r} stroke={a.color} strokeDasharray={c} initial={false} animate={{ strokeDashoffset: c * (1 - v), opacity: v ? 1 : 0 }} transition={{ duration: 0.4 }} /></g> })}
         </svg>
-        <dl className="flex-1 space-y-1.5">{AREAS.map(a => <div key={a.id} className="flex items-center gap-2"><span className="size-3 rounded-full" style={{ background: a.color }} /><dt className="flex-1">{a.label}</dt><dd className="font-serif text-2xl leading-none">{b[a.id] === null ? '–' : `${Math.round(b[a.id]! * 100)}%`}</dd></div>)}</dl>
+        <dl className="flex-1 space-y-1.5">{AREAS.map(a => <div key={a.id} className="flex items-center gap-2"><dt className="flex flex-1 items-center gap-2"><span className="size-3 rounded-full" style={{ background: a.color }} />{a.label}</dt><dd className="font-serif text-2xl leading-none">{b[a.id] === null ? '–' : `${Math.round(b[a.id]! * 100)}%`}</dd></div>)}</dl>
       </div>
       <p className="mt-3 text-sm text-muted">{Object.values(b).every(v => v === null) ? 'Give each habit a part of life and the rings will fill.' : 'Habits done over the last seven days.'}</p>
     </Card>

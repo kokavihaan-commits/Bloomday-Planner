@@ -66,7 +66,7 @@ export const Timeline = () => {
                   <span className={cx('grid size-[18px] place-items-center rounded-full border-2', c.item.done ? 'border-accent bg-accent text-on-accent' : 'border-muted')}>{c.item.done && <Check size={11} strokeWidth={4} />}</span>
                 </button>
               )}
-              <button type="button" aria-label={`${c.title}, ${fmtRange(c.start, c.end, timeFormat)}`} onClick={() => useUI.setState(c.item ? { item: { item: c.item, date: today } } : { event: { event: c.event!, date: today } })} className={cx('h-full min-w-0 flex-1 pr-2 text-left leading-tight', !c.item && 'pl-3')}>
+              <button type="button" onClick={() => useUI.setState(c.item ? { item: { item: c.item, date: today } } : { event: { event: c.event!, date: today } })} className={cx('h-full min-w-0 flex-1 pr-2 text-left leading-tight', !c.item && 'pl-3')}>
                 <span className={cx('block truncate font-medium', c.item?.done && 'line-through')}>{c.title}</span>
                 <span className="block truncate text-[11.5px]">{c.width > 150 ? fmtRange(c.start, c.end, timeFormat) : fmtTime(c.start, timeFormat)}</span>
               </button>

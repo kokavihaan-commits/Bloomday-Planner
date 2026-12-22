@@ -176,8 +176,8 @@ const TimeGrid = ({ dates, onDay }: { dates: ISODate[]; onDay: (d: ISODate) => v
   const Tickable = ({ e, date }: { e: Entry; date: ISODate }) => e.item && (
     <button
       type="button" role="checkbox" aria-checked={e.item.done} aria-label={`${e.title} done`} onPointerDown={x => x.stopPropagation()} onClick={() => void setItemDone(e.key, date, !e.item!.done)}
-      className={cx('mt-px grid size-[18px] shrink-0 place-items-center rounded-full border-2', e.item.done ? 'border-accent bg-accent text-on-accent' : 'border-muted bg-card')}
-    >{e.item.done && <Check size={10} strokeWidth={4} />}</button>
+      className="-mx-1 -mt-1 grid size-6 shrink-0 place-items-center [[data-short]_&]:mt-0"
+    ><span className={cx('grid size-[17px] place-items-center rounded-full border-2', e.item.done ? 'border-accent bg-accent text-on-accent' : 'border-muted bg-card')}>{e.item.done && <Check size={10} strokeWidth={4} />}</span></button>
   )
   const cols = { gridTemplateColumns: `52px repeat(${dates.length}, minmax(${dates.length > 1 ? 122 : 0}px, 1fr))` }
 
@@ -187,9 +187,9 @@ const TimeGrid = ({ dates, onDay }: { dates: ISODate[]; onDay: (d: ISODate) => v
         <div className="sticky top-0 z-20 grid border-b border-line bg-card" style={cols}>
           <div className="sticky left-0 z-10 bg-card" />
           {dates.map(d => (
-            <button key={d} type="button" onClick={() => onDay(d)} aria-label={pretty(d)} aria-current={d === today ? 'date' : undefined} className="border-l border-line px-1 pb-1.5 pt-2 text-center">
+            <button key={d} type="button" onClick={() => onDay(d)} aria-current={d === today ? 'date' : undefined} className="border-l border-line px-1 pb-1.5 pt-2 text-center">
               <span className="block text-[13px] text-muted">{DAY_SHORT[weekdayOf(d)]}</span>
-              <span className={cx('mx-auto grid size-9 place-items-center rounded-full font-serif text-2xl leading-none', d === today && 'bg-accent text-on-accent')}>{Number(d.slice(8))}</span>
+              <span className={cx('mx-auto grid size-9 place-items-center rounded-full font-serif text-2xl leading-none', d === today && 'bg-accent text-on-accent')}>{Number(d.slice(8))}</span><span className="sr-only">{pretty(d, 'MMMM')}, open day</span>
               <Dots n={doneOn(d)} />
             </button>
           ))}
@@ -224,17 +224,18 @@ const TimeGrid = ({ dates, onDay }: { dates: ISODate[]; onDay: (d: ISODate) => v
                   const base = { entry: e, from: d, date: d, start: b.start, end: b.start + len, moved: false }
                   return (
                     <div
-                      key={e.key} data-entry={e.title} onPointerDown={ev => begin(ev, () => ({ ...base, mode: 'move', grab: at(ev.clientX, ev.clientY).min - b.start }), () => openEntry(e, d))}
+                      key={e.key} data-entry={e.title} data-short={h < 35 ? '' : undefined} onPointerDown={ev => begin(ev, () => ({ ...base, mode: 'move', grab: at(ev.clientX, ev.clientY).min - b.start }), () => openEntry(e, d))}
                       className={cx(
-                        'absolute cursor-grab select-none overflow-hidden rounded-[10px] px-1.5 py-1 text-xs leading-tight [-webkit-touch-callout:none]',
+                        'absolute cursor-grab select-none overflow-hidden rounded-[10px] px-1.5 text-xs leading-tight [-webkit-touch-callout:none]', h < 35 ? 'py-0' : 'py-1',
                         e.item?.kind === 'task' && 'border-2 border-dashed border-muted bg-card', e.item?.kind === 'block' && 'border border-line bg-inset', drag?.entry?.key === e.key && drag.from === d && 'opacity-35',
                       )}
                       style={{ top: (b.start / 60) * HOUR + 1, height: h, left: `calc(${(p.col / p.cols) * 100}% + 2px)`, width: `calc(${100 / p.cols}% - 4px)`, ...(e.event && { background: `var(--t-${e.event.color})` }) }}
                     >
                       <div className="flex items-start gap-1.5">
                         <Tickable e={e} date={d} />
-                        <button type="button" aria-label={`${e.title}, ${fmtRange(e.start, e.end, timeFormat)}`} onClick={ev => { if (ev.detail === 0) openEntry(e, d) }} className="min-w-0 flex-1 text-left">
+                        <button type="button" onClick={ev => { if (ev.detail === 0) openEntry(e, d) }} className="min-h-6 min-w-0 flex-1 text-left [[data-short]_&]:leading-6">
                           <span className={cx('break-words font-medium', h < 35 && 'line-clamp-1', e.item?.done && 'line-through')}>{e.title}{(e.item?.kind === 'block' || (e.event && e.event.repeat !== 'none')) && <Repeat size={10} aria-label="Repeats" className="ml-1 inline" />}</span>
+                          {h < 35 && <span className="sr-only">{fmtRange(e.start, e.end, timeFormat)}</span>}
                           {h >= 35 && <span className="block opacity-85">{over ? `${fmtTime(e.start!, timeFormat)} until ${fmtTime(e.end!, timeFormat)} next day` : fmtRange(e.start, e.end, timeFormat)}</span>}
                         </button>
                       </div>

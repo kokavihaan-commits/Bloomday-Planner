@@ -44,7 +44,8 @@ export const Spine = ({ book }: { book: Book }) => {
   const [a, b, c] = bookColors(book.seed)
   const { w, h } = spineSize(book)
   const k = book.seed % 4
-  const max = Math.floor((h - 38) / 6.6)
+  const size = Math.max(9, Math.min(14.5, (h - 36) / (book.title.length * 0.42)))
+  const max = Math.floor((h - 36) / (size * 0.42))
   return (
     <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block" aria-hidden>
       <rect width={w} height={h} rx="3" fill={a} /><rect width="4" height={h} rx="2" fill="#fff" opacity=".18" /><rect x={w - 4} width="4" height={h} fill="#000" opacity=".16" />
@@ -52,7 +53,7 @@ export const Spine = ({ book }: { book: Book }) => {
       {k === 1 && <><rect y="8" width={w} height="9" fill={b} /><circle cx={w / 2} cy={h - 12} r="4.5" fill={b} /></>}
       {k === 2 && <>{[7, 11, h - 16, h - 12].map(y => <rect key={y} y={y} width={w} height="1.8" fill={b} />)}</>}
       {k === 3 && <path d={`M${w / 2} 6l5 6-5 6-5-6zM${w / 2} ${h - 20}l5 6-5 6-5-6z`} fill={b} />}
-      <text transform={`translate(${w / 2 + 4.6} ${h / 2}) rotate(-90)`} textAnchor="middle" fill={c} fontFamily="'Instrument Serif', serif" fontSize="14.5">{book.title.length > max ? `${book.title.slice(0, max - 1)}…` : book.title}</text>
+      <text transform={`translate(${w / 2 + 4.6} ${h / 2}) rotate(-90)`} textAnchor="middle" fill={c} fontFamily="'Instrument Serif', serif" fontSize={size}>{book.title.length > max ? `${book.title.slice(0, max - 1)}…` : book.title}</text>
     </svg>
   )
 }

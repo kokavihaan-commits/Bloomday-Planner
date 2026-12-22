@@ -13,7 +13,7 @@ import { toast } from '../state/ui'
 export const MoodPicker = ({ date }: { date: ISODate }) => {
   const mood = useTable('journal').find(j => j.date === date)?.mood ?? null
   return (
-    <div role="group" aria-label="Mood" className="flex justify-between gap-1">
+    <div role="group" aria-label="Mood" className="flex justify-between sm:gap-1">
       {MOODS.map(m => (
         <button key={m.value} type="button" aria-pressed={mood === m.value} onClick={() => void saveJournal(date, { mood: mood === m.value ? null : (m.value as Mood) })} className={cx('flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[13px] transition', mood === m.value ? 'bg-inset font-semibold' : 'text-muted')}>
           <motion.span animate={{ scale: mood === m.value ? 1.14 : mood === null ? 1 : 0.88 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }}><Face mood={m.value} /></motion.span>{m.label}

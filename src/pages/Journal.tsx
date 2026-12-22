@@ -13,7 +13,7 @@ const Page = ({ date, day }: { date: ISODate; day: JournalDay | undefined }) => 
   const [diary, setDiary] = useAutosave(day?.diary ?? '', v => saveJournal(date, { diary: v }))
   const [good, setGood] = useAutosave<[string, string, string]>(day?.good ?? EMPTY_GOOD, v => saveJournal(date, { good: v }))
   return (
-    <div className="card p-5 sm:p-8">
+    <div className="card min-w-0 p-4 sm:p-8">
       <h2 className="mb-3 text-4xl">{pretty(date)}</h2>
       <MoodPicker date={date} />
       <label className="mt-6 block"><span className="font-serif text-3xl italic">Dear diary,</span>
@@ -56,15 +56,15 @@ export const JournalPage = () => {
       <PageHead title="Journal" />
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_340px]">
         <Page key={date} date={date} day={by.get(date)} />
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <section aria-label="Moods this month" className="card p-5">
             <header className="mb-2 flex items-center justify-between"><h2 className="text-2xl">{prettyMonth(month)}</h2><span className="flex"><IconButton label="Month before" onClick={() => setMonth(monthOf(shiftMonth(first, -1)))}><ChevronLeft size={18} /></IconButton><IconButton label="Month after" disabled={month >= monthOf(today)} onClick={() => setMonth(monthOf(shiftMonth(first, 1)))}><ChevronRight size={18} /></IconButton></span></header>
-            <div className="grid grid-cols-7 place-items-center gap-y-1 text-[12px] text-muted">
+            <div className="grid grid-cols-7 place-items-center gap-y-1 text-[12px] [&>button]:max-w-full text-muted">
               {dayOrder(weekStart).map(d => <span key={d}>{DAY_SHORT[d][0]}</span>)}
               {Array.from({ length: blanks }, (_, i) => <span key={`b${i}`} />)}
               {all.map(d => {
                 const mood = by.get(d)?.mood
-                return <button key={d} type="button" disabled={d > today} onClick={() => open(d)} aria-label={`${pretty(d, 'd MMMM')}${mood ? `, ${MOODS[mood - 1]!.label}` : ''}`} aria-current={d === date ? 'date' : undefined} className={cx('grid size-9 place-items-center rounded-full text-[13px] font-medium', mood ? 'text-[#3a2a20]' : 'bg-inset text-ink', d === date && 'outline-2 outline-offset-2 outline-accent-ink')} style={mood ? { background: MOODS[mood - 1]!.color } : undefined}>{Number(d.slice(8))}</button>
+                return <button key={d} type="button" disabled={d > today} onClick={() => open(d)} aria-label={`${pretty(d, 'd MMMM')}${mood ? `, ${MOODS[mood - 1]!.label}` : ''}`} aria-current={d === date ? 'date' : undefined} className={cx('grid aspect-square w-9 place-items-center rounded-full text-[13px] font-medium', mood ? 'text-[#3a2a20]' : 'bg-inset text-ink', d === date && 'outline-2 outline-offset-2 outline-accent-ink')} style={mood ? { background: MOODS[mood - 1]!.color } : undefined}>{Number(d.slice(8))}</button>
               })}
             </div>
           </section>

@@ -111,16 +111,16 @@ export const ScheduleEditor = ({ draft }: { draft: ScheduleDraft }) => {
         )}
         <div className="grid gap-2 md:grid-cols-4 xl:grid-cols-7">
           {days.map(d => (
-            <section key={d} aria-label={DAY_NAMES[d]} className={cx('min-w-0 rounded-tile border bg-card p-2', day === d ? 'border-accent-ink' : 'border-line')}>
+            <section key={d} aria-label={DAY_NAMES[d]} className={cx('min-w-0 rounded-tile border bg-card p-1.5', day === d ? 'border-accent-ink' : 'border-line')}>
               <header className="flex items-center justify-between pl-1.5"><h3 className="text-xl">{DAY_SHORT[d]}</h3><IconButton className="!size-8" label={`Add to ${DAY_NAMES[d]}`} onClick={() => setAdding(d)}><Plus size={15} /></IconButton></header>
               <ul className="mt-1 space-y-1.5">
                 {draft.onDay(d).map(b => (
                   <li key={b.key}>
                     <button
-                      type="button" onClick={() => setEditing(b.key)} aria-label={`Edit ${b.title}, ${fmtRange(b.start, b.end, timeFormat)}`}
-                      className={cx('group w-full rounded-xl border px-2 py-1.5 text-left text-[13px] leading-snug', b.guessed || b.check ? 'border-dashed border-ink bg-[var(--t-peach)]' : 'border-transparent bg-inset')}
+                      type="button" onClick={() => setEditing(b.key)}
+                      className={cx('group w-full rounded-xl border px-1.5 py-1.5 text-left text-[13px] leading-snug', b.guessed || b.check ? 'border-dashed border-ink bg-[var(--t-peach)]' : 'border-transparent bg-inset')}
                     >
-                      <span className="block font-medium [overflow-wrap:anywhere]">{b.title}</span>
+                      <span className="block font-medium break-words"><span className="sr-only">Edit </span>{b.title}</span>
                       <span className={cx('block', !b.guessed && !b.check && 'text-muted')}>{fmtRange(b.start, b.end, timeFormat)}{b.guessed && <b className="font-semibold"> guessed</b>}</span>
                       {b.overlap && <span className="block font-medium">Overlaps</span>}
                     </button>
