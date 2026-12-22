@@ -72,6 +72,7 @@ test('habits, water, top three and XP work together and survive a refresh', asyn
   await three.getByLabel('Add to the top three').first().fill('Finish essay')
   await page.keyboard.press('Enter')
   await three.getByRole('checkbox', { name: 'Finish essay done' }).click()
+  await expect(hero).toContainText('5 XP today')
   await page.reload()
   await expect(three.getByRole('checkbox', { name: 'Finish essay done' })).toBeChecked()
   await expect(hero).toContainText('5 XP today')
