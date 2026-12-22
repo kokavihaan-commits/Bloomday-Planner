@@ -29,7 +29,9 @@ test('export, delete all data, then import restores everything', async ({ page }
 
 test('editing the weekly schedule leaves past days unchanged', async ({ page }) => {
   await onboard(page)
-  await page.getByRole('region', { name: 'Today’s tasks' }).getByRole('checkbox', { name: 'School done' }).click()
+  const school = page.getByRole('region', { name: 'Today’s tasks' }).getByRole('checkbox', { name: 'School done' })
+  await school.click()
+  await expect(school).toBeChecked()
   await page.clock.setFixedTime(new Date('2026-12-23T09:00:00'))
   await page.reload()
   await settings(page)

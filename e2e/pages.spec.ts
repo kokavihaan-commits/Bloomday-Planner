@@ -133,6 +133,7 @@ test('notes: create, colour, pin, search, delete and undo', async ({ page }) => 
   await page.getByRole('button', { name: 'Delete Paint list' }).click()
   await expect(page.locator('[data-note]')).toHaveCount(0)
   await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.locator('[data-note="Paint list"]')).toBeVisible()
   await page.reload()
   await expect(page.locator('[data-note="Paint list"]')).toContainText('Ultramarine')
 })

@@ -8,6 +8,7 @@ import { ImportButton } from '../components/ImportButton'
 import { PhotoButton } from '../components/PhotoButton'
 import { ScheduleEditor } from '../components/ScheduleEditor'
 import { useScheduleDraft } from '../components/scheduleDraft'
+import { SyncCard } from '../components/SyncCard'
 import { ThemePicker } from '../components/ThemePicker'
 import { Button, Card, Confirm, Dialog, Field, IconButton, PageHead, SelectField, Switch, TextField } from '../components/ui'
 import { APP_NAME } from '../config'
@@ -167,7 +168,7 @@ export const SettingsPage = () => (
     <div className="space-y-4">
       <Profile /><Schedule />
       <div className="grid items-start gap-4 lg:grid-cols-2"><Habits /><div className="space-y-4"><Widgets /><Basics /></div></div>
-      <Look /><Data />
+      <Look /><SyncCard /><Data />
     </div>
   </>
 )

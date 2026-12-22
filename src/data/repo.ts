@@ -1,6 +1,6 @@
 /** Every write in the app goes through here. Components never touch the database directly. */
 import { hash, uid } from '../lib/id'
-import { fromISO, toISO } from '../lib/dates'
+import { toISO } from '../lib/dates'
 import { goalCurrent, goalRatio, habitLogId, meets } from '../lib/habits'
 import { logId, planTemplateChange, type Draft } from '../lib/schedule'
 import { XP, type XpKind } from '../lib/xp'
@@ -415,4 +415,3 @@ export const deleteEverything = (): Promise<void> =>
     await db.settings.add(newSettings())
   })
 
-export const isFuture = (date: T.ISODate): boolean => fromISO(date) > fromISO(todayISO())
