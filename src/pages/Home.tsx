@@ -2,13 +2,19 @@ import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useSettings } from '../data/hooks'
 import type { WidgetId } from '../data/types'
+import { Balance, Consistency, Orchard } from '../widgets/Growth'
 import { Habits } from '../widgets/Habits'
 import { Hero } from '../widgets/Hero'
+import { Breathe, MoodCard, Sleep } from '../widgets/Mind'
+import { GoalsSummary, LibraryShelf, MoneyLeft } from '../widgets/Summaries'
 import { Timeline } from '../widgets/Timeline'
 import { TodayTasks, TopThree } from '../widgets/Today'
 import { Water } from '../widgets/Water'
 
-const SMALL: [WidgetId, () => ReactNode][] = [['water', () => <Water />]]
+const SMALL: [WidgetId, () => ReactNode][] = [
+  ['water', () => <Water />], ['mood', () => <MoodCard />], ['library', () => <LibraryShelf />], ['consistency', () => <Consistency />], ['sleep', () => <Sleep />],
+  ['goals', () => <GoalsSummary />], ['balance', () => <Balance />], ['orchard', () => <Orchard />], ['money', () => <MoneyLeft />], ['breathe', () => <Breathe />],
+]
 
 /** On the first visit after onboarding the cards settle into place one after another. */
 export const Home = ({ arriving }: { arriving: boolean }) => {
