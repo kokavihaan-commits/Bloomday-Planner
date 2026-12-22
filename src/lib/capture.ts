@@ -119,7 +119,7 @@ export const capturePart = (text: string, today: ISODate, nowMin: number): Captu
 }
 
 /** Splits on new lines and commas, but not the comma inside 1,200. */
-export const capture = (text: string, today: ISODate, nowMin: number): Capture[] =>
-  text.split(/\n|,(?!\d{3}(?!\d))/).map(s => s.trim()).filter(Boolean).map(s => capturePart(s, today, nowMin))
+export const splitParts = (text: string): string[] => text.split(/\n|,(?!\d{3}(?!\d))/).map(s => s.trim()).filter(Boolean)
+export const capture = (text: string, today: ISODate, nowMin: number): Capture[] => splitParts(text).map(s => capturePart(s, today, nowMin))
 
 export const addHour = (t: Time): Time => fromMin(toMin(t) + 60)

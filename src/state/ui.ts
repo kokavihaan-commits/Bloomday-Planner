@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { DayItem } from '../lib/schedule'
-import type { ISODate } from '../data/types'
+import type { CalEvent, ISODate } from '../data/types'
 
 export const PAGES = ['home', 'calendar', 'goals', 'journal', 'library', 'money', 'vision', 'notes', 'reset', 'trophies', 'settings'] as const
 export type Page = (typeof PAGES)[number]
@@ -12,6 +12,7 @@ interface UI {
   capture: boolean
   toasts: Toast[]
   item: { item: DayItem; date: ISODate } | null
+  event: { event: Partial<CalEvent>; date: ISODate } | null
   set: (p: Partial<UI>) => void
   toast: (text: string, undo?: () => unknown) => void
   dropToast: (id: number) => void
@@ -22,7 +23,7 @@ const fromHash = (): Page => {
 }
 let n = 0
 export const useUI = create<UI>((set, get) => ({
-  page: fromHash(), wide: false, capture: false, toasts: [], item: null,
+  page: fromHash(), wide: false, capture: false, toasts: [], item: null, event: null,
   set: p => set(p),
   toast: (text, undo) => {
     const id = ++n

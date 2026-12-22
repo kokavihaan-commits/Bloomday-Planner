@@ -74,14 +74,14 @@ export const SelectField = <V extends string>({ label, value, onChange, options 
   </Field>
 )
 
-export const Tabs = <V extends string>({ label, value, onChange, options }: {
-  label: string; value: V; onChange: (v: V) => void; options: { value: V; label: string }[]
+export const Tabs = <V extends string>({ label, value, onChange, options, tight }: {
+  label: string; value: V; onChange: (v: V) => void; options: { value: V; label: string }[]; tight?: boolean
 }) => (
-  <div role="group" aria-label={label} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-inset p-1 [scrollbar-width:none]">
+  <div role="group" aria-label={label} className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-line bg-inset p-1 [scrollbar-width:none]">
     {options.map(o => (
       <button
         key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-        className={cx('min-h-9 shrink-0 rounded-full px-4 text-sm font-medium transition', o.value === value ? 'bg-card text-ink shadow-sm' : 'text-muted hover:text-ink')}
+        className={cx('min-h-9 shrink-0 rounded-full font-medium transition', tight ? 'px-[7px] text-[13px]' : 'px-4 text-sm', o.value === value ? 'bg-card text-ink shadow-sm' : 'text-muted hover:text-ink')}
       >{o.label}</button>
     ))}
   </div>
