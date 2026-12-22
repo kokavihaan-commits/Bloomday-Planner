@@ -42,6 +42,7 @@ test('"Just today" leaves the template, "Every Tuesday" changes it', async ({ pa
   await rename('Homework', 'Essay', 'Just today')
   await rename('Read', 'Read a novel', 'Every Tuesday')
   await expect(list).toContainText('Essay')
+  await expect(list).toContainText('Read a novel')
   await page.clock.setFixedTime(new Date('2026-12-29T09:00:00'))
   await page.reload()
   await expect(list).toContainText('Homework')

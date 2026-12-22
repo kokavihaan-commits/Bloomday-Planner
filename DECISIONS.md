@@ -1,7 +1,7 @@
 # Decisions, assumptions and open ends
 
 ## Not verified, or unfinished
-- **The reference site was never seen.** It was blocked where this was built. Everything follows the written spec.
+- The app was built from the written spec. The reference's public page was only viewed at the end, to compare the general style and feature list. Nothing was taken from it.
 - **Sync has not run against a real Supabase project.** The engine is tested with two simulated devices and a fake server; the SQL, email sign-in and network layer are written but untried. Treat it as beta and export first.
 - **Tested in Chromium only.** Safari and Firefox should work but were not checked, nor were real phones, installed-app mode or a screen reader. Long-press dragging was not tested on a touch device.
 - Opening the sync email link on an iPhone signs in Safari, not an installed home-screen app.
