@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-line: var(--line);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --radius-card: 24px;
+  --radius-tile: 18px;
+}
+
+@layer base {
+  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+  button, select, summary, label[for], [role='tab'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  :focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 2px; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(20 12 16 / 0.42); }
+  input[type='date'], input[type='time'], input[type='month'] { min-width: 0; }
+}
+@layer components {
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+  .field {
+    width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--inset); padding: 9px 13px; color: var(--text);
+    font-size: 16px; min-height: 44px;
+  }
+  textarea.field { line-height: 1.55; }
+  .thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+}
+
+@keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(112%); } }
+@keyframes bob { 50% { transform: translateY(-7px) rotate(1.2deg); } }
+@keyframes sail { 50% { transform: translateX(46px); } }
+@keyframes smoke { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 30% { opacity: 0.6; } 100% { opacity: 0; transform: translate(16px, -46px) scale(1.7); } }
+@keyframes sway { 50% { transform: rotate(2.4deg); } }
+@keyframes wave { to { transform: translateX(-50%); } }
+@keyframes twinkle { 50% { opacity: 0.25; } }
+@keyframes flicker { 50% { transform: scaleY(1.12) skewX(3deg); } }
+@keyframes purr { 50% { transform: scaleY(1.035); } }
+@keyframes rise { from { transform: translateY(0); opacity: 0.8; } to { transform: translateY(-90px); opacity: 0; } }
+@keyframes leaf { to { transform: translate(var(--dx), 150px) rotate(320deg); opacity: 0; } }
+.anim-origin { transform-box: fill-box; transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .still { animation: none !important; }
+}
