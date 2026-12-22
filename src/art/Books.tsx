@@ -34,7 +34,7 @@ export const Cover = ({ book, width = 104 }: { book: Book; width?: number }) => 
     <svg viewBox="0 0 104 158" width={width} className="shrink-0 drop-shadow-md" aria-hidden>
       <rect x="4" y="3" width="98" height="150" rx="3" fill="#f3e9d6" /><rect width="100" height="150" rx="4" fill={a} /><Pattern seed={book.seed} w={100} h={150} />
       <rect width="8" height="150" rx="3" fill="#000" opacity=".16" />
-      <g fill={c} fontFamily="'Instrument Serif', serif" fontSize="17">{wrap(book.title, 13).map((l, i) => <text key={i} x="15" y={25 + i * 17}>{l}</text>)}</g>
+      <g fill={c} fontFamily="'Instrument Serif', serif" fontSize="17">{wrap(book.title, 10).map((l, i) => <text key={i} x="15" y={25 + i * 17}>{l}</text>)}</g>
       <path d={`M80 -1h11v${18 + ratio * 128}l-5.5 -6l-5.5 6z`} fill="#c0392b" />
     </svg>
   )

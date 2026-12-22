@@ -151,6 +151,7 @@ export interface VisionCard {
   goalId: string | null
   x: number // 0..1 of the free width
   y: number // px
+  phone?: { x: number; y: number } // its own arrangement on small screens
   tilt: number
   z: number
 }

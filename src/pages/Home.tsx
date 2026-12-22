@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useSettings } from '../data/hooks'
 import type { WidgetId } from '../data/types'
+import { ResetNudge } from './Reset'
 import { Balance, Consistency, Orchard } from '../widgets/Growth'
 import { Habits } from '../widgets/Habits'
 import { Hero } from '../widgets/Hero'
@@ -26,6 +27,7 @@ export const Home = ({ arriving }: { arriving: boolean }) => {
   return (
     <div className="space-y-4">
       {Rise({ children: <Hero /> })}
+      <ResetNudge />
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[1fr_minmax(300px,360px)] lg:items-start">
         <div className="contents min-w-0 flex-col gap-4 lg:flex">
           {Rise({ className: 'min-w-0', children: <Habits /> })}

@@ -6,7 +6,7 @@ export const MOODS: { value: Mood; label: string; color: string }[] = [
 ]
 const MOUTH: Record<Mood, string> = { 1: 'M15 33q9-9 18 0', 2: 'M16 32q8-4 16 0', 3: 'M16 31h16', 4: 'M15 29q9 7 18 0', 5: 'M14 27q10 14 20 0z' }
 export const Face = ({ mood, size = 44 }: { mood: Mood; size?: number }) => (
-  <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+  <svg viewBox="0 0 48 48" width={size} height={size} className="shrink-0" aria-hidden>
     <path d="M24 3c14 0 21 8 21 21s-8 21-21 21S3 37 3 24 10 3 24 3z" fill={MOODS[mood - 1]!.color} />
     <g fill="none" stroke="#3a2a20" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
       <path d={MOUTH[mood]} fill={mood === 5 ? '#fff' : 'none'} />

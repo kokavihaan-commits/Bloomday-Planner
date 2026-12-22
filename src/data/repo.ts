@@ -353,8 +353,10 @@ export const addQuickBuy = (q: Omit<T.QuickBuy, 'id'>) => db.quickBuys.add({ ...
 export const ACHIEVED_NOTE = 'achieved-2026'
 export const saveNote = async (n: Patch<T.Note> & { id?: string }): Promise<string> => {
   const id = n.id ?? uid()
-  const old = await db.notes.get(id)
-  await db.notes.put({ title: '', body: '', tint: null, pinned: false, ...old, ...n, id, updatedAt: Date.now() })
+  await db.transaction('rw', db.notes, async () => {
+    const old = await db.notes.get(id)
+    await db.notes.put({ title: '', body: '', tint: null, pinned: false, ...old, ...n, id, updatedAt: Date.now() })
+  })
   return id
 }
 export const saveImage = async (blob: Blob): Promise<string> => {
@@ -376,29 +378,31 @@ export const saveVision = async (v: Patch<T.VisionCard> & { title: string; id?: 
 }
 
 /* ---------- weekly reset ---------- */
-export const saveReset = async (week: T.ISODate, p: Partial<Omit<T.WeeklyReset, 'week'>>): Promise<void> => {
-  const old = await db.weeklyResets.get(week)
-  await db.weeklyResets.put({ well: '', wait: '', next: '', priorities: ['', '', ''], taskIds: [], finished: false, ...old, ...p, week })
-}
+export const saveReset = (week: T.ISODate, p: Partial<Omit<T.WeeklyReset, 'week'>>): Promise<void> =>
+  db.transaction('rw', db.weeklyResets, async () => {
+    const old = await db.weeklyResets.get(week)
+    await db.weeklyResets.put({ well: '', wait: '', next: '', priorities: ['', '', ''], taskIds: [], finished: false, ...old, ...p, week })
+  })
 /** Priorities become to-dos on the first day of next week. Finishing again updates them instead of doubling up. */
-export const finishReset = async (week: T.ISODate, nextWeek: T.ISODate): Promise<void> => {
-  const r = await db.weeklyResets.get(week)
-  if (!r) return
-  const taskIds: string[] = []
-  for (const [i, title] of r.priorities.entries()) {
-    const id = r.taskIds[i] ?? ''
-    const exists = id ? await db.tasks.get(id) : undefined
-    if (!title.trim()) {
-      if (exists && !exists.done) await db.tasks.delete(id)
-      taskIds.push('')
-    } else if (exists) {
-      await updateTask(id, { title: title.trim() })
-      taskIds.push(id)
-    } else taskIds.push(await addTask({ title: title.trim(), due: nextWeek }))
-  }
-  await saveReset(week, { finished: true, taskIds })
-  await db.transaction('rw', db.xpEvents, () => xp(`reset|${week}`, 'reset', todayISO(), true))
-}
+export const finishReset = (week: T.ISODate, nextWeek: T.ISODate): Promise<void> =>
+  db.transaction('rw', db.weeklyResets, db.tasks, db.xpEvents, async () => {
+    const r = await db.weeklyResets.get(week)
+    if (!r) return
+    const taskIds: string[] = []
+    for (const [i, title] of r.priorities.entries()) {
+      const id = r.taskIds[i] ?? ''
+      const exists = id ? await db.tasks.get(id) : undefined
+      if (!title.trim()) {
+        if (exists && !exists.done) await db.tasks.delete(id)
+        taskIds.push('')
+      } else if (exists) {
+        await updateTask(id, { title: title.trim() })
+        taskIds.push(id)
+      } else taskIds.push(await addTask({ title: title.trim(), due: nextWeek }))
+    }
+    await saveReset(week, { finished: true, taskIds })
+    await xp(`reset|${week}`, 'reset', todayISO(), true)
+  })
 
 export const unlockTrophies = (ids: string[], date: T.ISODate) => db.trophies.bulkPut(ids.map(id => ({ id, date })))
 

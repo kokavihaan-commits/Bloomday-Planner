@@ -1,17 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { EventDialog } from './components/EventDialog'
 import { ItemDialog } from './components/ItemDialog'
 import { QuickCapture } from './components/QuickCapture'
 import { BottomBar, Sidebar } from './components/Sidebar'
 import { ThemeLayer } from './components/ThemeLayer'
-import { cx, PageHead, Toasts } from './components/ui'
+import { cx, Toasts } from './components/ui'
 import { useProfile } from './data/hooks'
 import { CalendarPage } from './pages/Calendar'
 import { Home } from './pages/Home'
 import { Onboarding } from './pages/Onboarding'
 import { TrophiesPage } from './pages/Trophies'
 import { TrophyWatcher } from './data/stats'
-import { useUI } from './state/ui'
+import { GoalsPage } from './pages/Goals'
+import { JournalPage } from './pages/Journal'
+import { LibraryPage } from './pages/Library'
+import { MoneyPage } from './pages/Money'
+import { NotesPage } from './pages/Notes'
+import { ResetPage } from './pages/Reset'
+import { VisionPage } from './pages/Vision'
+import { useUI, type Page } from './state/ui'
+
+const PAGES: Record<Exclude<Page, 'home'>, ReactNode> = {
+  calendar: <CalendarPage />, goals: <GoalsPage />, journal: <JournalPage />, library: <LibraryPage />, money: <MoneyPage />,
+  vision: <VisionPage />, notes: <NotesPage />, reset: <ResetPage />, trophies: <TrophiesPage />, settings: null,
+}
 
 export const App = () => {
   const { page, wide, item, event, capture } = useUI()
@@ -33,7 +45,7 @@ export const App = () => {
       <ThemeLayer />
       <Sidebar />
       <main className={cx('mx-auto max-w-[1320px] px-3 pb-32 pt-4 transition-[padding] duration-300 sm:px-5 md:pb-8 md:pr-6', wide ? 'md:pl-60' : 'md:pl-24')}>
-        {page === 'home' ? <Home arriving={arriving} /> : page === 'calendar' ? <CalendarPage /> : page === 'trophies' ? <TrophiesPage /> : <PageHead title={page} />}
+        {page === 'home' ? <Home arriving={arriving} /> : PAGES[page]}
       </main>
       <BottomBar />
       {item && <ItemDialog key={item.item.key + item.date} {...item} />}
