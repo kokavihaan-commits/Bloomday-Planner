@@ -28,6 +28,12 @@ npm run preview
 
 `dist/` is a plain static site, so any static host works. Use HTTPS, which browsers require for offline apps. **Data belongs to one address in one browser**: moving from `localhost` to a hosted address starts empty, so export first and import there.
 
+## Put it online (GitHub Pages)
+
+Every push to `main` tests, builds and publishes the app through [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Turn it on once under **Settings > Pages > Source > GitHub Actions**. On a free GitHub account the repository has to be public.
+
+The site holds the app only. Each visitor's planner stays in their own browser.
+
 ## Tests
 
 | Command | What it checks |
